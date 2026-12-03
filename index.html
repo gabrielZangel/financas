@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#6c4fd1">
+<title>Finanças</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9H4z"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-card" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/></symbol>
+  <symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></symbol>
+  <symbol id="i-money" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 9v.01M18 15v.01"/></symbol>
+  <symbol id="i-food" viewBox="0 0 24 24"><path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 3c-2 0-3 3-3 6s1 4 3 4v8"/></symbol>
+  <symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 4h2l2.5 11h10L20 8H6.5"/><circle cx="9" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/></symbol>
+  <symbol id="i-car" viewBox="0 0 24 24"><path d="M5 16V12l2-5h10l2 5v4zM3 16h18v2H3zM5 12h14"/><circle cx="8" cy="14" r=".5"/><circle cx="16" cy="14" r=".5"/></symbol>
+  <symbol id="i-house" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3L5 13h6l-1 8 8-10h-6z"/></symbol>
+  <symbol id="i-health" viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/><path d="M9 11h6M12 8v6"/></symbol>
+  <symbol id="i-fun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 14a5 5 0 0 0 8 0M9 9.5v.01M15 9.5v.01"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6z"/><path d="M9 8a3 3 0 0 1 6 0"/></symbol>
+  <symbol id="i-dots" viewBox="0 0 24 24"><path d="M6 12h.01M12 12h.01M18 12h.01" stroke-width="3"/></symbol>
+</svg>
+
+<main id="app">
+  <!-- INÍCIO -->
+  <section class="view" id="view-inicio">
+    <div class="card hero">
+      <p class="cap" id="month-label">Saldo do mês</p>
+      <div class="bal">
+        <button class="arr" id="month-prev" aria-label="Mês anterior">‹</button>
+        <b id="balance">R$ 0<small>,00</small></b>
+        <button class="arr" id="month-next" aria-label="Próximo mês">›</button>
+      </div>
+      <div class="io">
+        <span>↑ <span id="in-total">R$ 0,00</span></span>
+        <span>↓ <span id="out-total">R$ 0,00</span></span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 class="sec">Para onde foi</h2>
+      <div id="cat-bars" class="bars"></div>
+      <p id="cat-detail" class="detail"></p>
+    </div>
+
+    <div class="card">
+      <h2 class="sec">Próximos pagamentos <a href="#calendario">Ver ›</a></h2>
+      <div id="upcoming" class="list"></div>
+    </div>
+
+    <div class="card">
+      <h2 class="sec">Lançamentos</h2>
+      <div id="tx-list" class="list"></div>
+      <p id="empty-month" class="empty" hidden>Nenhum lançamento neste mês. Toque em Falar para começar.</p>
+    </div>
+
+    <div class="dock">
+      <button class="btn lt" id="btn-voice"><svg><use href="#i-mic"/></svg>Falar</button>
+      <button class="btn dk" id="btn-photo">Nota ↗</button>
+      <button class="btn dk sq" id="btn-add" aria-label="Novo lançamento"><svg><use href="#i-plus"/></svg></button>
+      <input type="file" id="photo-input" accept="image/*" capture="environment" hidden>
+    </div>
+  </section>
+
+  <!-- CALENDÁRIO -->
+  <section class="view" id="view-calendario" hidden>
+    <h1>Calendário</h1>
+    <div class="card">
+      <h2 class="sec">Pagamentos</h2>
+      <div id="pay-list" class="list"></div>
+      <p id="pay-empty" class="empty" hidden>Nenhum pagamento agendado. Toque em + Pagamento.</p>
+    </div>
+    <div class="dock">
+      <button class="btn dk" id="btn-add-pay"><svg><use href="#i-plus"/></svg>Pagamento</button>
+    </div>
+  </section>
+
+  <!-- AJUSTES -->
+  <section class="view" id="view-ajustes" hidden>
+    <h1>Ajustes</h1>
+
+    <div class="card">
+      <h2 class="sec">Chave da IA (Gemini)</h2>
+      <label class="field"><span>Chave</span><input type="password" id="key-input" autocomplete="off" spellcheck="false" placeholder="Cole a chave aqui"></label>
+      <p class="hint"><span id="key-status">Sem chave</span> · <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Criar chave no Google AI Studio ↗</a></p>
+      <button class="btn dk" id="btn-save-key">Salvar chave</button>
+    </div>
+
+    <div class="card">
+      <h2 class="sec">Categorias</h2>
+      <h3>Gastos</h3>
+      <div id="cat-gastos" class="chips"></div>
+      <h3>Entradas</h3>
+      <div id="cat-entradas" class="chips"></div>
+      <div class="add-cat">
+        <label class="field"><span>Nova categoria</span><input type="text" id="new-cat-name" placeholder="Ex.: Pets"></label>
+        <label class="field"><span>Tipo</span>
+          <select id="new-cat-type"><option value="gasto">Gasto</option><option value="entrada">Entrada</option></select>
+        </label>
+      </div>
+      <button class="btn lt" id="btn-add-cat"><svg><use href="#i-plus"/></svg>Adicionar categoria</button>
+    </div>
+
+    <div class="card">
+      <h2 class="sec">Backup</h2>
+      <p class="hint">Os dados ficam só neste aparelho. Exporte um backup de vez em quando.</p>
+      <div class="pair">
+        <button class="btn dk" id="btn-export">Exportar backup</button>
+        <label class="btn lt" for="import-input">Importar backup</label>
+      </div>
+      <input type="file" id="import-input" accept=".json,application/json" class="visually-hidden">
+    </div>
+  </section>
+</main>
+
+<nav id="nav" aria-label="Navegação">
+  <a href="#inicio" aria-label="Início"><svg><use href="#i-home"/></svg></a>
+  <a href="#calendario" aria-label="Calendário"><svg><use href="#i-calendar"/></svg></a>
+  <a href="#ajustes" aria-label="Ajustes"><svg><use href="#i-gear"/></svg></a>
+</nav>
+
+<dialog id="sheet">
+  <h2 id="sheet-title"></h2>
+  <div id="sheet-body"></div>
+  <div id="sheet-actions"></div>
+</dialog>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<div id="listening" class="overlay" hidden>
+  <div class="overlay-box">
+    <span class="mic"><svg><use href="#i-mic"/></svg></span>
+    <p>Ouvindo…</p>
+    <button class="btn lt" id="btn-stop">Parar</button>
+  </div>
+</div>
+
+<div id="busy" class="overlay" hidden>
+  <div class="overlay-box"><p>Lendo…</p></div>
+</div>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
